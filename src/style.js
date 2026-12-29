@@ -253,6 +253,7 @@ const style = css`
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
     align-items: stretch;
+    position: relative;
   }
   .graph__container__svg {
     cursor: default;
@@ -298,17 +299,11 @@ const style = css`
   }
   .line--point {
     cursor: pointer;
+    fill: var(--primary-background-color, white);
+    stroke-width: inherit;
   }
-  .line--point--fill {
-    stroke: var(--primary-background-color, white);
-  }
-  .line--point:hover .line--point--fill {
-    visibility: hidden;
-  }
-  .line--point--border,
-  .line--point--fill {
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
+  .line--point:hover {
+    fill: var(--mcg-hover, inherit) !important;
   }
   .bars {
     animation: pop .25s cubic-bezier(0.215, 0.61, 0.355, 1);
@@ -352,17 +347,17 @@ const style = css`
     padding: .6em;
     pointer-events: none;
     opacity: var(--mcg-label-axis-opacity, .75);
-    grid-column: 1;
-    grid-row: 1;
-    position: relative;
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 0;
   }
   .graph__labels[invert] {
     flex-direction: column-reverse;
   }
   .graph__labels.--secondary {
     align-items: flex-end;
-    grid-column: 1;
-    grid-row: 1;
+    left: auto;
+    right: 0;
   }
   .graph__labels > span {
     cursor: pointer;
