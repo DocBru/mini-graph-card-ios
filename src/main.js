@@ -1184,24 +1184,15 @@ export default class MiniGraphCard extends LitElement {
       ? this.computeColor(point[V], index)
       : 'inherit';
     return svg`
-      <g
+      <circle
         class='line--point'
         ?inactive=${this.tooltip.bucketIndex !== point[3]}
+        style=${`--mcg-hover: ${color};`}
+        stroke=${color}
+        cx=${point[X]} cy=${point[Y]} r=${radius}
         @mouseover=${() => this.setTooltip(index, point[3], point[V])}
         @mouseout=${() => (this.tooltip = {})}
-      >
-        <line
-          class='line--point--border'
-          x1=${point[X]} y1=${point[Y]} x2=${point[X]} y2=${point[Y]}
-          stroke-width=${radius * 2}
-          stroke=${color}
-        />
-        <line
-          class='line--point--fill'
-          x1=${point[X]} y1=${point[Y]} x2=${point[X]} y2=${point[Y]}
-          stroke-width=${radius}
-        />
-      </g>
+      />
     `;
   }
 
@@ -1232,7 +1223,7 @@ export default class MiniGraphCard extends LitElement {
       this.config.entities[index].line_width,
       this.config.line_width,
       DEFAULT_LINE_WIDTH,
-    ) * 1.25;
+    );
 
     return svg`
       <g class='line--points'
@@ -1242,6 +1233,7 @@ export default class MiniGraphCard extends LitElement {
         anim=${isAnimated && this.config.show.points !== 'hover'}
         style="animation-delay: ${isAnimated ? `${index * 0.5 + 0.5}s` : '0s'}"
         stroke=${color}
+        stroke-width=${radius / 2}
       >
         ${points.map(point => this.renderSvgPoint(point, index, radius))}
       </g>`;
