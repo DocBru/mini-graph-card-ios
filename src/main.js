@@ -208,6 +208,7 @@ export default class MiniGraphCard extends LitElement {
       entity: [],
       line: [],
       length: Number, // process animation
+      _hovered: Boolean, // render points on hovering only (show.points = hover)
       tooltip: {}, // update on selecting a point/bar/legend entry
       color: String,
     };
@@ -640,6 +641,8 @@ export default class MiniGraphCard extends LitElement {
         ?hover=${config.tap_action.action !== 'none'}
         style="font-size: ${config.font_size}px;"
         @click=${e => this.handlePopup(e, config.tap_action.entity || this.entity[0])}
+        @mouseenter=${() => this.setHovered(true, true)}
+        @mouseleave=${() => this.setHovered(false)}
       >
         ${this.renderHeader()} ${this.renderStates()} ${this.renderGraph()} ${this.renderInfo()}
       </ha-card>
@@ -924,7 +927,7 @@ export default class MiniGraphCard extends LitElement {
     /* eslint-disable indent */
     return this.config.show.graph
       ? html`
-          <div class="graph">
+          <div class="graph" @mouseenter=${() => this.setHovered(true)}>
             ${ready
               ? html`
                   <div class="graph__container">
@@ -1213,6 +1216,8 @@ export default class MiniGraphCard extends LitElement {
   */
   renderSvgPoints(points, index) {
     if (!points) return;
+    // do not keep hundreds of invisible SVG elements in DOM
+    if (this.config.show.points === 'hover' && !this._hovered) return;
     const state = this.entity[index] !== undefined
       ? this.entity[index].state
       : this._isStaticValue[index]
@@ -1245,6 +1250,17 @@ export default class MiniGraphCard extends LitElement {
       >
         ${points.map(point => this.renderSvgPoint(point, index, radius))}
       </g>`;
+  }
+
+  /**
+  * Tracks hovering to render points only when they are needed
+  * @param {boolean} hovered True if the card is hovered
+  * @param {boolean} realHoverOnly True to ignore emulated events of touch devices
+  */
+  setHovered(hovered, realHoverOnly = false) {
+    if (this.config.show.points !== 'hover') return;
+    if (realHoverOnly && !window.matchMedia('(hover: hover)').matches) return;
+    this._hovered = hovered;
   }
 
   renderSvgGradient(gradients) {

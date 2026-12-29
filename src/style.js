@@ -253,6 +253,7 @@ const style = css`
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
     align-items: stretch;
+    position: relative;
   }
   .graph__container__svg {
     cursor: default;
@@ -352,17 +353,17 @@ const style = css`
     padding: .6em;
     pointer-events: none;
     opacity: var(--mcg-label-axis-opacity, .75);
-    grid-column: 1;
-    grid-row: 1;
-    position: relative;
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 0;
   }
   .graph__labels[invert] {
     flex-direction: column-reverse;
   }
   .graph__labels.--secondary {
     align-items: flex-end;
-    grid-column: 1;
-    grid-row: 1;
+    left: auto;
+    right: 0;
   }
   .graph__labels > span {
     cursor: pointer;
